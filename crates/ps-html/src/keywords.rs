@@ -426,7 +426,9 @@ mod tests {
         assert!(!is_auto_close(Div, Div));
         assert!(is_contained(Li, Ul));
         assert!(!is_contained(Div, Ul));
-        // The o:p release quirk: unknown tags auto-close each other.
-        assert!(is_auto_close(NotAKeyword, NotAKeyword));
+        // Unknown names are not interchangeable auto-close rules (SVG/custom tags).
+        assert!(!is_auto_close(NotAKeyword, NotAKeyword));
+        assert!(!is_auto_close(NotAKeyword, P));
+        assert!(!is_auto_close(P, NotAKeyword));
     }
 }

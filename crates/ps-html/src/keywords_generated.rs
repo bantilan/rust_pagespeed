@@ -351,7 +351,7 @@ pub const OPTIONALLY_CLOSED_TAGS: [Keyword; 39] = [
 
 pub const DECLARATION_TAGS: [Keyword; 3] = [Keyword::Dd, Keyword::Dl, Keyword::Dt];
 
-pub const AUTO_CLOSE: [(Keyword, Keyword); 206] = [
+pub const AUTO_CLOSE: [(Keyword, Keyword); 203] = [
     (Keyword::Abbr, Keyword::Dd),
     (Keyword::Abbr, Keyword::Dt),
     (Keyword::Abbr, Keyword::Li),
@@ -469,7 +469,6 @@ pub const AUTO_CLOSE: [(Keyword, Keyword); 206] = [
     (Keyword::P, Keyword::Ol),
     (Keyword::P, Keyword::P),
     (Keyword::P, Keyword::P),
-    (Keyword::P, Keyword::NotAKeyword),
     (Keyword::Q, Keyword::Dd),
     (Keyword::Q, Keyword::Dt),
     (Keyword::Q, Keyword::Li),
@@ -556,8 +555,6 @@ pub const AUTO_CLOSE: [(Keyword, Keyword); 206] = [
     (Keyword::Var, Keyword::P),
     (Keyword::Var, Keyword::Tr),
     (Keyword::Var, Keyword::Ul),
-    (Keyword::NotAKeyword, Keyword::P),
-    (Keyword::NotAKeyword, Keyword::NotAKeyword),
 ];
 
 pub const CONTAINED: [(Keyword, Keyword); 54] = [

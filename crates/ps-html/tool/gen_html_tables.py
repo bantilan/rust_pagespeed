@@ -212,9 +212,9 @@ def keyword_of(name, entries):
     table = {n.lower(): v for n, v in entries}
     key = name.lower()
     if key not in table:
-        # Release-mode C++ inserts kNotAKeyword pairs (DCHECK-only guard):
-        # "o:p" participates as NotAKeyword, which notably makes ANY two
-        # unknown tags auto-close each other. Ported faithfully.
+        # The legacy o:p entry has no keyword. Keep the sentinel for set
+        # conversion, but exclude it from relations below: it must not make
+        # arbitrary SVG or custom elements auto-close each other.
         assert key == "o:p", f"unknown tag in set: {name}"
         return "kNotAKeyword"
     return table[key]
@@ -342,6 +342,8 @@ def gen_keywords(singles, multis, sets, entries, out):
         conv = sorted(
             (rust_variant(keyword_of(a, entries)), rust_variant(keyword_of(b, entries)))
             for a, b in pairs
+            if keyword_of(a, entries) != "kNotAKeyword"
+            and keyword_of(b, entries) != "kNotAKeyword"
         )
         conv.sort(key=lambda pair: (order[pair[0]], order[pair[1]]))
         lines.append(f"pub const {const_name}: [(Keyword, Keyword); {len(conv)}] = [")

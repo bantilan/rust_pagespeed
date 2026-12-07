@@ -536,3 +536,27 @@ fn delete_saving_children_cases() {
         assert_eq!(values.deleted, 1, "case {id} deleted");
     }
 }
+
+#[test]
+fn svg_and_custom_elements_keep_their_children() {
+    let inputs: &[&[u8]] = &[
+        b"<a href='/35-puzzle-solver/'><svg class='puzzle-nav-icon' viewBox='0 0 24 24'><rect x='1' y='1' width='2' height='2'/><rect x='5' y='1' width='2' height='2'/></svg><span>35 Puzzle Solver</span></a>",
+        b"<svg viewBox='0 0 24 24'><g><path d='M0 0h24'/><circle r='2'></circle></g></svg>",
+        b"<p><my-icon><my-shape></my-shape></my-icon></p>",
+        b"<my-widget><p>content</p></my-widget>",
+    ];
+    for input in inputs {
+        assert_eq!(round_trip(input), *input);
+        for split in 0..=input.len() {
+            let sink = SharedSink::default();
+            let mut parser = Parser::new();
+            parser.add_filter(Box::new(WriterFilter::new(sink.clone())));
+            parser.start_parse(b"http://test.com/svg.html", false);
+            parser.write(&input[..split]);
+            parser.flush();
+            parser.write(&input[split..]);
+            parser.finish();
+            assert_eq!(sink.bytes(), *input, "split at {split}");
+        }
+    }
+}
